@@ -1,0 +1,21 @@
+# Simon Says <br>
+
+In the game, the Simon says module plays somewhat similarly to the original game of Simon. A button will flash and make a noise, and then the player must press a corresponding button. After that, another button is added onto the flashing sequence. This continues until the player has completed the maximum sequence size of 3 to 5.
+
+The complexity of the gameplay comes from figuring out what the correct button to push actually is. The correct button is determined through three factors: the button that flashed, the serial code of the bomb (specifically whether it has a vowel in it or not), and how many strikes the player currently has.
+
+That is still pretty simple, however the code is a bit more complex. <br>
+***
+### Sequence Generation <br>
+In order to set up the module, the bomb must randomly generate multiple factors. <br>
+* First is the sequence length. This is fairly simple and is just gotten by generating an int between 3 and 5
+* Second is the buttons that will flash. First there is an empty GameObject, then a random integer between 0 and 3 is generated. Based on the number, one of the four buttons is assigned to empty GameObject. This repeats for as many buttons as are in the sequence (as determined in the previous step)
+* Third and finally, are the buttons that the player must push. This is done through multiple if/else if statements as well as some switches. First, it determines whether or not the serial code has a vowel, then it checks the number of strikes on the bomb. Lastly, it checks which button is flashing in the same step in the sequence. After all that, it assigns the button that needs to be pushed to an empty GameObject. This step is repeated every time a strike is gotten in order to maintain accuracy. <br>
+***
+### Interaction & Progression <br>
+After the sequence is fully generated, the next step is to enable the bomb to be interacted with. The first step is to check in with the main bomb interaction script to see if the module is selected. Once it is confirmed, the code uses raycasting in order to tell where the player is clicking and on what button. There are two integers to help make sure that the player is pressing the correct button. First is "currentStage," which keeps track of how many buttons are currently flashing as a part of the sequence. Second is "buttonsPressed," which keeps track of how many successful button presses have happened within that stage. If butttonsPressed is the same as the currentStage, buttonsPressed is reset and advances to the next stage. This is all if the correct buttons are pressed however. If an incorrect button is pressed, the amount of buttons pressed in the current stage is reset, the player receives a strike, and the push button sequence is regenerated. Once the player completes all stages successfully, the module sends a message to the larger bomb script that the module has been successfully completed. <br>
+***
+### Flashing and Sound <br>
+Lastly, and somewhat difficult to implement is the key component to making Simon actually playable, the flashing lights and sound. First off, there are flashing/pressing animations made within the animator outside of the code. Then in order to make the sequence flash and play sound, there is a coroutine that plays the sequence. It flashes each button in the current stage for a second and plays a one shot sound that goes along with the button. It waits for an additional half a second between each button in the current stage to give time for the player to see what the different buttons are. It then loops once completed after a short pause. However, if the player presses a button, the coroutine is stopped, and which ever button the player pressed lights up and plays the sound that goes along with the button (on a seamless loop) until they stop pressing. Then, after the player stops pressing a button, the coroutine starts over from the beginning. <br>
+***
+And that's it! Once it's fully coded, if in one script, it'll be one long badboy full of various functions, coroutines, if statements, switch statements, and more.
